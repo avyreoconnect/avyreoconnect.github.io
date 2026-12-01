@@ -6,7 +6,7 @@
   const feedback = document.getElementById('beta-feedback');
   const mode = document.getElementById('beta-mode');
   const config = window.AVYREO_BETA_CONFIG || {};
-  const demo = location.protocol === 'file:' || (['localhost','127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).get('preview') === '1');
+  const demo = window.LAZUO_PREVIEW === true || location.origin !== 'https://avyreoconnect.github.io';
   const enabled = config.registrationEnabled === true;
   const endpoint = 'https://iacyarwauycpkposczrt.supabase.co/rest/v1/rpc/avyreo_register_beta_interest';
   const publicKey = 'sb_publishable_FdTHU-snnMjrabq7ErGloQ_jhfFa2b7';
@@ -24,7 +24,7 @@
     document.getElementById('beta-confirm-label').textContent = demo ? 'SIMULAÇÃO LOCAL' : 'CADASTRO RECEBIDO';
     const title = document.getElementById('beta-confirm-title');
     title.textContent = `Bem-vindo(a), ${name.split(/\s+/)[0]}!`;
-    document.getElementById('beta-confirm-text').textContent = demo ? 'Esta é uma demonstração. Nenhum dado foi enviado ou armazenado.' : 'Recebemos seu cadastro. Obrigado por fazer parte dessa etapa do Avyreo Connect.';
+    document.getElementById('beta-confirm-text').textContent = demo ? 'Esta é uma demonstração. Nenhum dado foi enviado ou armazenado.' : 'Recebemos seu cadastro. Obrigado por fazer parte dessa etapa do Lazuo.';
     const link = document.getElementById('beta-download-link');
     if (installer && !demo) { link.href = installer; link.hidden = false; }
     document.getElementById('beta-download-status').textContent = demo ? 'Download desativado nesta demonstração.' : installer ? 'Baixe somente pelo link oficial. Esta é uma versão experimental.' : 'O instalador ainda não foi liberado. Volte em breve ou acompanhe as informações do beta.';
